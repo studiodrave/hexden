@@ -92,3 +92,12 @@ test('the steps split the options, and picking a U goes back to Build', async ({
   await page.locator('#step-look').click(); // leaving Build closes the U
   await expect(page.locator('#rack-view')).toBeVisible();
 });
+
+test('plans the cables in the Print step', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#step-print').click();
+  await expect(page.locator('#cables-count')).toHaveText('9 cords');
+  await expect(page.locator('.portmap tbody tr')).toHaveCount(4);
+  await expect(page.locator('.portmap tbody tr').first()).toContainText('node-01');
+  await expect(page.locator('#cable-labels .flag')).toHaveCount(18);
+});

@@ -223,6 +223,13 @@
         </details>
         <details class="sect" open>
           <summary>
+            <h2>Cables</h2>
+            <span id="cables-count" class="meta">{{ cables().cords.length }} cords</span>
+          </summary>
+          <app-cables [plan]="cables()" (printLabels)="printLabels()" />
+        </details>
+        <details class="sect" open>
+          <summary>
             <h2>Parts to print</h2>
             <span id="parts-count" class="meta">{{ partsCount() }} pieces</span>
           </summary>

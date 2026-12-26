@@ -1122,3 +1122,99 @@ details.fine[open] > summary {
     margin-left: 0;
   }
 }
+
+/* cable plan (Print step) */
+.cables {
+  display: grid;
+  gap: 10px;
+  padding: 0 18px 16px;
+}
+.cables .buy {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.cables .warn-note {
+  color: var(--warn);
+}
+.cables .table-wrap {
+  overflow-x: auto;
+}
+.portmap {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.portmap caption {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.portmap th,
+.portmap td {
+  text-align: left;
+  padding: 5px 6px 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.portmap thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.cables .cords {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.cables .cords li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+}
+.cables .cords small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 13px;
+}
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.flag {
+  font: 500 12.5px var(--mono);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+@media print {
+  body.print-labels * {
+    visibility: hidden;
+  }
+  body.print-labels #cable-labels,
+  body.print-labels #cable-labels * {
+    visibility: visible;
+  }
+  body.print-labels #cable-labels {
+    position: absolute;
+    inset: 0 auto auto 0;
+    gap: 4mm;
+  }
+  body.print-labels .flag {
+    border: 0.3mm dashed #000;
+    color: #000;
+    font-size: 10pt;
+    padding: 2mm 4mm;
+  }
+}

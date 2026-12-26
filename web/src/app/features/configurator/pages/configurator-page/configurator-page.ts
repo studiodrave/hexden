@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { planCables } from '../../models/cables';
 import { type Drag } from '../../models/edits';
 import { type OptionKey, type RackState, usedU } from '../../models/rack';
 import { RACK_VIEWER } from '../../models/rack-viewer';
@@ -20,6 +21,7 @@ import { PartsExportService } from '../../services/parts-export';
 import { RackStore } from '../../services/rack-store';
 import { RenderService } from '../../services/render';
 import { type View, ViewerService } from '../../services/viewer';
+import { CablesComponent } from '../../components/cables/cables';
 import { InspectorComponent } from '../../components/inspector/inspector';
 import { IssueListComponent } from '../../components/issue-list/issue-list';
 import { OptionsComponent } from '../../components/options/options';
@@ -34,6 +36,7 @@ type Step = 'build' | 'look' | 'print';
 @Component({
   selector: 'app-configurator-page',
   imports: [
+    CablesComponent,
     InspectorComponent,
     IssueListComponent,
     OptionsComponent,
@@ -89,6 +92,7 @@ export class ConfiguratorPageComponent {
   protected readonly errorCount = computed(
     () => this.store.issues().filter((x) => x.level === 'error').length,
   );
+  protected readonly cables = computed(() => planCables(this.store.state()));
   protected readonly partsCount = computed(() => this.store.parts().reduce((a, p) => a + p.qty, 0));
   protected readonly issueText = computed(() => issueCount(this.store.issues()));
   protected readonly sizeText = computed(() => {
@@ -137,6 +141,15 @@ export class ConfiguratorPageComponent {
       e.preventDefault();
       this.store.clearRow(sel);
     } else if (e.key === 'Escape') this.store.select(sel);
+  }
+
+  /** Print only the cable flags (styles.scss hides the rest while body has .print-labels). */
+  protected printLabels(): void {
+    document.body.classList.add('print-labels');
+    addEventListener('afterprint', () => document.body.classList.remove('print-labels'), {
+      once: true,
+    });
+    print();
   }
 
   protected setStep(s: Step): void {

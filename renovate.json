@@ -11,5 +11,17 @@
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\S+: \"?(?<currentValue>[^\"\\n]+)\"?"
       ]
     }
+  ],
+  "packageRules": [
+    {
+      "description": "Angular moves as one PR: framework, CLI, Material, angular-eslint (split, the v-next CLI refuses the older framework)",
+      "matchPackageNames": ["@angular/**", "@angular-devkit/**", "@schematics/angular", "angular-eslint", "@angular-eslint/**"],
+      "groupName": "angular"
+    },
+    {
+      "description": "TypeScript stays on what Angular supports (Angular 22: 6.0.x); lift it with the next Angular major",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "~6.0.0"
+    }
   ]
 }

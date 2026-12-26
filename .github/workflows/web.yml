@@ -16,6 +16,8 @@ jobs:
       run: { working-directory: web }
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7 # Angular 22's CLI needs Node 22.22.3+ or 24.15+
+        with: { node-version-file: web/package.json }
       - uses: oven-sh/setup-bun@v2
         with: { bun-version-file: web/package.json }
       - name: Install

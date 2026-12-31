@@ -64,7 +64,7 @@ export type OptionKey = Exclude<keyof RackState, 'rows'>;
 
 // ---- derived values ---------------------------------------------------------------------
 export const innerW = (s: RackState) =>
-  s.standard === '10inch' ? 222.25 : s.standard === 'custom' ? s.custom_w : 192;
+  s.standard === '10inch' ? 222.25 : s.standard === 'custom' ? s.custom_w : 194;
 export const dims = (s: RackState, k: string): Dims => (k === 'custom' ? s.custom_device : DEV[k]);
 export const isDevice = (k: string) => !PANELS.includes(k);
 export const isWide = (s: RackState, k: string) => isDevice(k) && dims(s, k)[0] >= innerW(s) - 20;

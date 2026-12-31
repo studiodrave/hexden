@@ -1,6 +1,6 @@
 # HexDen Light
 
-One microcontroller drives a single **4 mm 5 V WS2812B/SK6812-2020 strip** (120 LED/m or more).
+One microcontroller drives a single **5 mm 5 V WS2812B strip** (120 LED/m or more).
 It slides into a printed carrier that drops into a slot on the inner face of the front-left
 post, LEDs facing forward. Each server's bezel carries a white light bar that glows the colour
 of the pixels behind it, so a plate or server comes out without unplugging anything. The

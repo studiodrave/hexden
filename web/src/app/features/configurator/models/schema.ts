@@ -66,7 +66,7 @@ export const SCHEMA: SchemaEntry[] = [
     options: { narrow: 'Narrow', '10inch': 'EIA 10-inch', custom: 'Custom' },
     help: (s) =>
       s.standard === 'narrow'
-        ? '192 mm opening: every device in the catalogue (mini PCs, Pis, switches, drives). Prints on any bed from 210 mm.'
+        ? '194 mm opening: every device in the catalogue (mini PCs, Pis, switches, drives). Prints on any bed from 210 mm.'
         : s.standard === '10inch'
           ? '222 mm opening, standard 10-inch rack holes: fits 10-inch rack gear. Needs a 256 mm bed.'
           : 'Any opening: the site warns if the faceplates no longer fit your bed.',

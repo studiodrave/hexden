@@ -30,7 +30,7 @@ history; renamed from printable-mini-rack the same day (GitHub redirects the old
 
 - Steel hardware only: M6×12 button head (ISO 7380) + square nuts DIN 557 in printed cassettes;
   2 screws per faceplate by default. Hex nuts are an option (PR #2), square stays the default.
-- Narrow width is the default (192 mm opening, any 210 mm bed); custom width; EIA 10-inch (PR #1).
+- Narrow width is the default (194 mm opening, any 210 mm bed); custom width; EIA 10-inch (PR #1).
 - Hex vents with a graded dimple ring by default (flute is an option); flush frame joints and
   caps; chamfer only outer frame edges (check a corner close-up after frame changes); press-in
   feet; rear covers flush with the frame; magnetic side panels (6×2 or 5×2 mm magnets).

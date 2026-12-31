@@ -69,12 +69,12 @@ export function validate(s: RackState): Issue[] {
               }
             : undefined,
         );
-      if (d[0] + 2 < innerW(s) && s.led_strip && d[0] > innerW(s) - 12)
+      if (d[0] + 2 < innerW(s) && s.led_strip && d[0] > innerW(s) - 14)
         add(
           'error',
           i,
           0,
-          `${name} (${d[0]} mm) leaves no room for the status strip beside it: the ${innerW(s)} mm opening fits ${innerW(s) - 12} mm with the strip.`,
+          `${name} (${d[0]} mm) leaves no room for the status strip beside it: the ${innerW(s)} mm opening fits ${innerW(s) - 14} mm with the strip.`,
           (x) => {
             x.led_strip = false;
           },

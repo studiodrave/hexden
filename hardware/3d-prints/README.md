@@ -49,7 +49,7 @@ magnetic side panels (or 5 × 2 mm with `magnets = "5x2"`).
 ## Devices and panels
 
 Every preset in `device()` (rack-lib.scad) carries its spec-sheet size and source. All of them
-fit the narrow 192 mm opening; a device wider than 172 mm sits on rails, the rest on a drop-in
+fit the narrow 194 mm opening; a device wider than 174 mm sits on rails, the rest on a drop-in
 shelf (with dividers for the two-up entries). Up to 35 mm high is 1U, up to 80 mm 2U.
 
 | Category | Presets |

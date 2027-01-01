@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 // ---- catalogue: categories as in device() in rack-lib.scad ---------------------------------
 // dims [w, d, h(, units, gap)] mirror device() exactly (check-params.py compares them); w is the
-// face that looks out. Items without dims are panels. Every device fits the narrow 192 mm opening.
+// face that looks out. Items without dims are panels. Every device fits the narrow 194 mm opening.
 const CATALOGUE = [
   { id: "mini", title: "Mini PCs", items: [
     { k: "hp-mini", name: "HP EliteDesk / ProDesk Mini", short: "HP Mini", dims: [177.8, 175, 34], note: "400/600/800 G2 to G9 Mini. Open bezel, light bar, name tag." },
@@ -69,7 +69,7 @@ const SCHEMA = [
     "prusa-mk4": "Prusa MK4 (250 × 210 mm)", bambu: "Bambu Lab A1 / P1S / X1 (256 mm)", custom: "Custom bed" } },
   { key: "custom_bed", label: "Bed x, y, z (mm)", type: "vec3", def: [210, 210, 205], names: ["x", "y", "z"], when: (s) => s.printer === "custom" },
   { key: "standard", label: "Rack width", type: "seg", def: "narrow", options: { narrow: "Narrow", "10inch": "EIA 10-inch", custom: "Custom" },
-    help: (s) => s.standard === "narrow" ? "192 mm opening: every device in the catalogue (mini PCs, Pis, switches, drives). Prints on any bed from 210 mm."
+    help: (s) => s.standard === "narrow" ? "194 mm opening: every device in the catalogue (mini PCs, Pis, switches, drives). Prints on any bed from 210 mm."
       : s.standard === "10inch" ? "222 mm opening, standard 10-inch rack holes: fits 10-inch rack gear. Needs a 256 mm bed."
       : "Any opening: the site warns if the faceplates no longer fit your bed." },
   { key: "custom_w", label: "Opening between the posts (mm)", type: "number", def: 192, min: 160, max: 260, step: 1, when: (s) => s.standard === "custom" },
@@ -130,7 +130,7 @@ const PRESETS = {
 //   front  [device, hostname] | ["keystone", ports] | ["blank"] | ["empty"]
 //   middle ["rails"] | ["shelf", bay, cradle] | ["caddy", bricks, cradle] | ["tray"] | ["none"]
 //   back   ["vent"] | ["slots"] | ["solid"] | ["switch"] | ["open"]
-const innerW = () => state.standard === "10inch" ? 222.25 : state.standard === "custom" ? state.custom_w : 192;
+const innerW = () => state.standard === "10inch" ? 222.25 : state.standard === "custom" ? state.custom_w : 194;
 const dims = (k) => k === "custom" ? state.custom_device : DEV[k];
 const isDevice = (k) => !PANELS.includes(k);
 const isWide = (k) => isDevice(k) && dims(k)[0] >= innerW() - 20;
@@ -242,7 +242,7 @@ function validate() {
       if (d[0] + 2 >= innerW()) add("error", i, 0, `${name} (${d[0]} mm) is too wide for the ${innerW()} mm opening.`);
       if (d[1] > room) add("error", i, 0, `${name} is ${d[1]} mm deep: this rack fits ${room} mm in front of the rear posts. Raise the depth.`,
         state.rack_d < 240 && d[1] + 34.2 <= 240 ? () => { state.rack_d = Math.min(240, Math.ceil((d[1] + 34.2) / 5) * 5); } : undefined);
-      if (d[0] + 2 < innerW() && state.led_strip && d[0] > innerW() - 12) add("error", i, 0, `${name} (${d[0]} mm) leaves no room for the status strip beside it: the ${innerW()} mm opening fits ${innerW() - 12} mm with the strip.`, () => { state.led_strip = false; });
+      if (d[0] + 2 < innerW() && state.led_strip && d[0] > innerW() - 14) add("error", i, 0, `${name} (${d[0]} mm) leaves no room for the status strip beside it: the ${innerW()} mm opening fits ${innerW() - 14} mm with the strip.`, () => { state.led_strip = false; });
       const behind = state.rack_d - 27 - (3.2 + d[1] + 29);   // shelf: room behind the device for a brick bay or the cradle (device_shelf)
       if (m[0] === "shelf" && m[1] && behind < 50.4) add("error", i, 1, `No room for a power brick behind ${name}: the rack is too shallow.`, () => { m[1] = false; });
       if (m[0] === "shelf" && m[2] && behind < 22) add("error", i, 1, `No room for the controller cradle behind ${name}: put it in a brick caddy.`, () => { m[2] = false; });

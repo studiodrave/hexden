@@ -34,7 +34,7 @@ seg_max = 4;           // longest post / side panel piece in U (4U fits a 210 mm
 rack_d = 230;          // outer depth, front of the front posts to back of the rear posts
 standard = "narrow";   // [narrow:Narrow (fits any bed from 210 mm), 10inch:EIA 10-inch (needs a 256 mm bed), custom:Custom opening (custom_w)]
 custom_w = 192;        // custom: opening between the posts (mm); the faceplates must still fit the bed
-narrow_w = 192;        // narrow: opening between the posts (HP Mini 177.8 mm + the status strip carrier)
+narrow_w = 194;        // narrow: opening between the posts (HP Mini 177.8 mm + the status strip carrier)
 inner_w = standard == "10inch" ? 222.25 : standard == "custom" ? custom_w : narrow_w;
 post_w = 24;           // post width (x)
 post_d = 30;           // post depth (y)
@@ -119,7 +119,7 @@ fill_blanks = true;    // fill U left over by the layout with one blank at the t
 window_style = "open"; // [open, grill] open window over the device, or a honeycomb grill
 nameplates = true;     // name tags: bezel style = a white stencil tag; window style = nameplate pocket + LED lens
 front_style = "bezel"; // [bezel, window] 1U devices: an open bezel (light bar + name tag) or the older window plate
-led_strip = true;      // status light: a 4 mm WS2812B/SK6812 strip facing forward in a carrier that slides onto the front-left post
+led_strip = true;      // status light: a 5 mm WS2812B strip facing forward in a carrier that slides onto the front-left post
 insert_fit = 0.10;     // press-fit clearance per side for the light bar and name tag (print the fit test: 0.05 / 0.10 / 0.15)
 window_align = "right";// [left, right] where the window sits when nameplates are on
 u_numbers = true;      // engrave U numbers on the left post lip
@@ -129,7 +129,7 @@ front_text = "";       // engraved on the front of the top frame (e.g. a hostnam
 // (ports / power button), d = depth, h = height. Wide devices (w >= inner_w - 20) sit on rails;
 // narrow ones on a drop-in shelf. [w, d, h, n, g]: n equal units side by side with g mm between
 // them (w includes the gaps); the shelf gets a divider in each gap. Every preset fits the narrow
-// 192 mm opening (w <= 180 beside the status strip carrier), and so the 10-inch one too.
+// 194 mm opening (w <= 180 beside the status strip carrier), and so the 10-inch one too.
 // Sources: the manufacturer's spec sheet for each (the URL beside it); measure yours if unsure.
 function device(name) =
   // Mini PCs
@@ -884,7 +884,7 @@ module device_shelf(name, i = 0, bay, cradle = false) {
 // the front-left post (cut only when led_strip is on) and slides down sc_travel to lock; the
 // strip slides into a channel on its front edge, the LEDs looking out between two lips. Nothing
 // glued or taped. The slot stays clear of the corner nut pockets and the splice tongue.
-strip_w = 4; strip_t = 1.1;           // front-facing 2020 strip: tape width, height with the LEDs
+strip_w = 5; strip_t = 1.1;           // front-facing 2020 strip: tape width, height with the LEDs
 sc_w = strip_w + 1.5;                 // carrier width beside the post (0.6 walls, 0.15 play each side)
 sc_d = 17;                            // carrier depth along the post
 sc_tab = 4; sc_travel = sc_tab + 0.6; // tab length; how far it drops to lock (the carrier is that much short at the top)

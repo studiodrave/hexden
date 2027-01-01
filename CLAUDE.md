@@ -13,7 +13,7 @@ history; renamed from printable-mini-rack the same day (GitHub redirects the old
 | `hardware/3d-prints/` | OpenSCAD model: `rack-lib.scad` (all geometry + asserts), `rack-frame.scad` (parts), `fit-check.scad` (collision checks), `check.sh` (renders every part + runs every fit check) |
 | `site/` | The live configurator (vanilla JS, three.js, OpenSCAD WASM in a worker), deployed by `pages.yml` to https://wolf-infra.github.io/hexden/ |
 | `web/` | The Angular rewrite (PR #4, branch `feat/web-angular`), not live yet |
-| `hardware/rack-led/` | HexDen Light firmware (TinyGo, RP2040) + controller (Go, sources: kubernetes / ping / http), PR #5 |
+| `hardware/rack-led/` | HexDen Light firmware (TinyGo, ESP32-C3 or RP2040) + controller (Go, sources: kubernetes / ping / http), PR #5 |
 
 ## Commands
 

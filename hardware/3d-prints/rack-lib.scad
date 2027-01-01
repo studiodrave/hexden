@@ -174,7 +174,7 @@ tags = [];                    // preview: the hostname on each layout item's nam
 keystone_ports = 8;            // jacks in a keystone patch panel (two groups from 8 up)
 caddy_bricks = 3;             // bricks in the caddy behind a keystone panel (lengthwise, between dividers)
 brick_bays = ["sg108e"];      // devices whose shelf gets a crosswise brick bay behind the device
-esp_board = [23.5, 18];        // status light controller in a cradle at the back of the caddy: RP2040-Zero (Pico: [51, 21], ESP32-DevKitC: [55, 28.5])
+esp_board = [23.5, 18];        // status light controller in a cradle at the back of the caddy: ESP32-C3 SuperMini (22.5 x 18) or RP2040-Zero (Pico: [51, 21], ESP32-DevKitC: [55, 28.5])
 clip_bundle = 12;             // cable clip: bundle diameter
 
 /* [Enclosure + airflow] */

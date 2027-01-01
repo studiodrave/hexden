@@ -1,12 +1,14 @@
 // Rack status LED firmware (TinyGo). Reads status frames from USB serial and
 // drives the strip on the front-left post: each U lights the pixels behind its
-// light bar (about 5), pixels under the plate seams stay dark. No radio code is linked at all:
-// TinyGo ships no Wi-Fi/Bluetooth stack for these boards, so the radios stay off.
+// light bar (about 5), pixels under the plate seams stay dark. No radio code is linked at all,
+// so on an ESP32 the radio is never started.
 //
 // Build & flash:
 //
-//	tinygo flash -target=pico .                 # Raspberry Pi Pico (recommended: no radio hardware)
-//	tinygo flash -target=esp32-coreboard-v2 .   # ESP32 dev board
+//	tinygo flash -target=esp32c3-supermini .   # ESP32-C3 SuperMini (recommended)
+//	tinygo flash -target=pico .                # Raspberry Pi Pico (no radio hardware)
+//
+// The LED pin is in pin_*.go.
 //
 // Protocol (from ../controller): "S" + one byte per U, top to bottom, + "\n".
 //
@@ -29,7 +31,6 @@ const (
 	rackU    = 6                // U the strip covers, top to bottom
 	ledsPerM = 120              // strip density (pixels per metre)
 	offsetMM = 0.0              // first pixel's edge below the top of the top U: tune until each bar is evenly lit
-	ledPin   = machine.GPIO15   // DIN of the first pixel (RP2040-Zero: its GPIO16 is the onboard LED; ESP32: use GPIO16, 15 is a strapping pin)
 	watchdog = 10 * time.Second // ~5 missed controller ticks
 )
 
